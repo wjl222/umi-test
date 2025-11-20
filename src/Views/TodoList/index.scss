@@ -1,0 +1,54 @@
+.todo-box {
+  width: 300px;
+  border: 1px solid rgb(230, 230, 230);
+  padding: 20px;
+  border-radius: 4px;
+  margin: auto;
+}
+
+.list-container {
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+  color: #000;
+
+}
+
+.list-text {
+  flex: 1;
+}
+
+.list-container.done {
+  color: gray;
+  text-decoration: line-through;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+}
+
+.txt-input {
+  margin-right: 10px;
+}
+
+.button-txt {
+  display: flex;
+  margin: 10px 0;
+}
+.button-txt button {
+  margin-right: 10px;
+}
+
+.list-c {
+  min-height: 120px;
+  max-height: 320px;
+  overflow: auto;
+  .no-data {
+    margin: auto;
+    width: fit-content;
+    height: 100%;
+    line-height: 120px;
+    color: rgb(185, 185, 185);
+  }
+}
