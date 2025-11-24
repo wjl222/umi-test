@@ -1,19 +1,21 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Checkbox, Input, Button,message, Pagination } from 'antd';
-import type { CheckboxChangeEvent, CheckboxProps, InputProps } from 'antd';
+import { useDispatch, useSelector } from 'react-redux';
+import { todoAdded } from '../../store/todos';
+import type { CheckboxChangeEvent, CheckboxProps, InputProps, PaginationProps } from 'antd';
 import './index.scss';
 
-
-type Item = {
-  text: string;
-  status: 'todo' | 'done'; // 明确状态的可能值
-};
+import type { TodoItemType as Item } from '../../store/todos';
 
 type typeItem = 'all' | Item['status']
 
-
 export default function Home() {
   const [ list, setList ] = useState<Item[]>([])
+  const dispatch = useDispatch();
+  const toDoList1 =  useSelector(state => state.todos.toDoList);
+
+  console.log(toDoList1)
+  
 
   // const [ showList, setShowList ] = useState<Item[]>([])
 
@@ -21,6 +23,7 @@ export default function Home() {
 
 
   const [inputValue, setInputValue] = useState<string>('')
+  const [paginationPage, setPaginationPage]=useState(1)
 
   const inputChange:InputProps['onChange'] = (e) => {
     setInputValue(e.target.value)
@@ -37,6 +40,10 @@ export default function Home() {
       return []
     }
   }, [list, activeShowStatus])
+
+  const totalVal = useMemo(()=> {
+    return showList.length
+  }, [showList])
 
 
   const onCheckBoxChange = ( e:CheckboxChangeEvent,index: number,) => {
@@ -65,10 +72,12 @@ export default function Home() {
     if(value === '') return message.warning('请输入待办事项')
       const newStatus:Item = {
         text: value,
-        status: 'todo'
+        status: 'todo',
+        date: new Date().getTime()
       }
       const newList = [newStatus,...list ]
       setList(newList);
+      dispatch(todoAdded(newList))
       setInputValue('')
   }
 
@@ -88,6 +97,10 @@ export default function Home() {
     changeShowTxt(activeShowStatus)
   }, [list, activeShowStatus])
 
+  const handlePaginationChange:PaginationProps['onChange'] = (e) => {
+    
+    setPaginationPage(e)
+  } 
 
 
 
@@ -117,7 +130,8 @@ export default function Home() {
             showList.length > 0 ? showList.map((item, index)=> {
               return (
                 <div key={index} className={`list-container ${item.status === 'done' ? 'done': ''}`} >
-                  <span className='list-text'>{item.text}</span> <Checkbox checked={item.status === 'done'} onChange={(e) => onCheckBoxChange(e, index)}></Checkbox>
+                  <span className='list-text'>{item.text}</span> 
+                  <Checkbox checked={item.status === 'done'} onChange={(e) => onCheckBoxChange(e, index)}></Checkbox>
                 </div>
               )
             })
@@ -127,7 +141,7 @@ export default function Home() {
         <div className='Pagination'>
 
         </div>
-        <Pagination defaultCurrent={1} total={50} />
+        <Pagination className='pagination-container' current={paginationPage} total={totalVal} hideOnSinglePage={true} pageSize={10} align="end" onChange={handlePaginationChange}/>
       </div>
     </>
   )
