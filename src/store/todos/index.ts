@@ -8,13 +8,15 @@ export type TodoItemType = {
 
 export type ToDoListStateType = {
   toDoList: TodoItemType[]
+  abc: number
 }
 
 const initialState:ToDoListStateType = {
-  toDoList: []
+  toDoList: [],
+  abc: 123
 }
 
-const todosSlice = createSlice({
+export const todosSlice = createSlice({
   name: "todos",
   initialState,
   reducers: {
@@ -22,7 +24,14 @@ const todosSlice = createSlice({
       state.toDoList.push(action.payload);
     },
   },
+    selectors: {
+      selectTodoList: counter => counter.toDoList,
+      selectAbc: counter => counter.abc,
+
+    }
 });
 
 export const { todoAdded } = todosSlice.actions;
+export const { selectTodoList, selectAbc } = todosSlice.selectors;
+
 export default todosSlice.reducer;

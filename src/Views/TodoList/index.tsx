@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Checkbox, Input, Button,message, Pagination } from 'antd';
-import { useDispatch, useSelector } from 'react-redux';
+import { useAppDispatch, useAppSelector } from '../../store/hook';
 import { todoAdded } from '../../store/todos';
 import type { CheckboxChangeEvent, CheckboxProps, InputProps, PaginationProps } from 'antd';
 import './index.scss';
+import { selectAbc } from '../../store/todos';
+import { useSelector } from 'react-redux';
 
 import type { TodoItemType as Item } from '../../store/todos';
 
@@ -11,11 +13,8 @@ type typeItem = 'all' | Item['status']
 
 export default function Home() {
   const [ list, setList ] = useState<Item[]>([])
-  const dispatch = useDispatch();
-  const toDoList1 =  useSelector(state => state.todos.toDoList);
-
-  console.log(toDoList1)
-  
+  const dispatch = useAppDispatch();
+  const toDoList1 =  useSelector(state => state.todos.abc);
 
   // const [ showList, setShowList ] = useState<Item[]>([])
 
@@ -140,6 +139,11 @@ export default function Home() {
         </div>
         <div className='Pagination'>
 
+        </div>
+        <div>
+        111
+
+        {toDoList1}
         </div>
         <Pagination className='pagination-container' current={paginationPage} total={totalVal} hideOnSinglePage={true} pageSize={10} align="end" onChange={handlePaginationChange}/>
       </div>
